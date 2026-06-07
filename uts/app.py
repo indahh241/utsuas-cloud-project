@@ -1,18 +1,27 @@
-import os
+from flask import Flask
 import requests
+import os
 
-# ambil username dari env
-username = os.getenv("GITHUB_USER", "octocat")
+app = Flask(__name__)
 
-url = f"https://api.github.com/users/{username}"
+@app.route("/")
+def home():
 
-response = requests.get(url)
+    username = os.getenv("GITHUB_USER", "octocat")
 
-if response.status_code == 200:
-    data = response.json()
-    print("=== DATA GITHUB USER ===")
-    print("Username :", data["login"])
-    print("Nama     :", data.get("name"))
-    print("Public Repo :", data["public_repos"])
-else:
-    print("Gagal ambil data")
+    url = f"https://api.github.com/users/{username}"
+
+    response = requests.get(url)
+
+    if response.status_code == 200:
+
+        data = response.json()
+
+        return f"""
+        <h2>Data GitHub User</h2>
+        Username: {data['login']}<br>
+        Nama: {data.get('name')}<br>
+        Public Repo: {data['public_repos']}
+        """
+
+    return "Gagal ambil data"
