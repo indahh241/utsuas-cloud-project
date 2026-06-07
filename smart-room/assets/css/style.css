@@ -1,0 +1,886 @@
+/* ======================================================
+   GLOBAL CSS
+   SMART CAMPUS ROOM BOOKING SYSTEM
+====================================================== */
+
+/* =========================
+   GOOGLE FONT
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root{
+
+    --primary-color:#0f9d74;
+    --primary-dark:#0b7a5a;
+    --primary-light:#dff7ef;
+
+    --white:#ffffff;
+    --light:#f5f7fa;
+    --border:#e8edf2;
+
+    --text-dark:#1e293b;
+    --text-light:#64748b;
+
+    --success:#22c55e;
+    --warning:#f59e0b;
+    --danger:#ef4444;
+
+    --shadow:
+    0 4px 20px rgba(0,0,0,0.04);
+
+    --radius:18px;
+
+    --transition:all .25s ease;
+}
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--light);
+    color:var(--text-dark);
+}
+
+/* =========================
+   GLOBAL LAYOUT
+========================= */
+
+.main-container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+
+    width:250px;
+    background:var(--white);
+
+    border-right:1px solid var(--border);
+
+    padding:28px 20px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+
+}
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    margin-bottom:40px;
+}
+
+.logo-icon{
+
+    width:42px;
+    height:42px;
+
+    border-radius:12px;
+
+    background:var(--primary-light);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:var(--primary-color);
+    font-size:20px;
+    font-weight:700;
+}
+
+.logo h2{
+    font-size:17px;
+    font-weight:700;
+}
+
+/* =========================
+   SIDEBAR MENU
+========================= */
+
+.sidebar-menu{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.sidebar-menu a{
+
+    text-decoration:none;
+    color:var(--text-light);
+
+    padding:13px 16px;
+
+    border-radius:14px;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    font-size:14px;
+    font-weight:500;
+
+    transition:var(--transition);
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active{
+
+    background:var(--primary-color);
+    color:var(--white);
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content{
+
+    flex:1;
+
+    margin-left:250px;
+
+    padding:28px;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar{
+
+    background:var(--white);
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    padding:18px 24px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:25px;
+
+    box-shadow:var(--shadow);
+}
+
+.topbar-title h1{
+    font-size:24px;
+    font-weight:700;
+}
+
+.topbar-title p{
+    font-size:14px;
+    color:var(--text-light);
+    margin-top:4px;
+}
+
+.profile-box{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.profile-box img{
+
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* =========================
+   DASHBOARD GRID
+========================= */
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+    margin-bottom:25px;
+}
+
+/* =========================
+   CARD STYLE
+========================= */
+
+.card{
+
+    background:var(--white);
+
+    border-radius:20px;
+
+    padding:22px;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+
+    transition:var(--transition);
+}
+
+.card:hover{
+    transform:translateY(-3px);
+}
+
+/* =========================
+   STAT CARD
+========================= */
+
+.stat-card{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.stat-info h3{
+
+    font-size:28px;
+    font-weight:700;
+}
+
+.stat-info p{
+
+    margin-top:6px;
+
+    font-size:14px;
+    color:var(--text-light);
+}
+
+.stat-icon{
+
+    width:56px;
+    height:56px;
+
+    border-radius:16px;
+
+    background:var(--primary-light);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:var(--primary-color);
+
+    font-size:24px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn{
+
+    border:none;
+    outline:none;
+
+    padding:12px 20px;
+
+    border-radius:14px;
+
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:var(--transition);
+}
+
+.btn-primary{
+
+    background:var(--primary-color);
+    color:var(--white);
+}
+
+.btn-primary:hover{
+    background:var(--primary-dark);
+}
+
+/* =========================
+   FORM STYLE
+========================= */
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-size:14px;
+    font-weight:600;
+}
+
+.form-control{
+
+    width:100%;
+
+    padding:14px 16px;
+
+    border:1px solid var(--border);
+
+    border-radius:14px;
+
+    font-size:14px;
+
+    background:var(--white);
+
+    transition:var(--transition);
+}
+
+.form-control:focus{
+
+    border-color:var(--primary-color);
+
+    outline:none;
+
+    box-shadow:
+    0 0 0 4px rgba(15,157,116,.12);
+}
+
+/* =========================
+   TABLE STYLE
+========================= */
+
+.table-container{
+
+    background:var(--white);
+
+    border-radius:20px;
+
+    padding:20px;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+
+    text-align:left;
+
+    font-size:13px;
+    color:var(--text-light);
+
+    padding:14px 10px;
+
+    border-bottom:1px solid var(--border);
+}
+
+table td{
+
+    padding:16px 10px;
+
+    font-size:14px;
+
+    border-bottom:1px solid #f1f5f9;
+}
+
+/* =========================
+   STATUS BADGE
+========================= */
+
+.badge{
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    font-size:12px;
+    font-weight:600;
+}
+
+.badge-success{
+
+    background:#dcfce7;
+    color:#15803d;
+}
+
+.badge-warning{
+
+    background:#fef3c7;
+    color:#b45309;
+}
+
+.badge-danger{
+
+    background:#fee2e2;
+    color:#b91c1c;
+}
+
+/* =========================
+   ROOM CARD
+========================= */
+
+.room-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(240px,1fr));
+
+    gap:20px;
+}
+
+.room-card img{
+
+    width:100%;
+    height:160px;
+
+    object-fit:cover;
+
+    border-radius:16px;
+
+    margin-bottom:14px;
+}
+
+.room-card h3{
+
+    font-size:17px;
+    margin-bottom:6px;
+}
+
+.room-card p{
+
+    color:var(--text-light);
+    font-size:14px;
+
+    margin-bottom:14px;
+}
+
+/* =========================
+   AUTH PAGE
+========================= */
+
+.auth-container{
+
+    min-height:100vh;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:30px;
+}
+
+.auth-card{
+
+    width:100%;
+    max-width:420px;
+
+    background:var(--white);
+
+    padding:35px;
+
+    border-radius:24px;
+
+    box-shadow:var(--shadow);
+
+    border:1px solid var(--border);
+}
+
+.auth-card h2{
+
+    text-align:center;
+
+    margin-bottom:8px;
+}
+
+.auth-card p{
+
+    text-align:center;
+
+    color:var(--text-light);
+
+    margin-bottom:30px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:992px){
+
+    .sidebar{
+        width:90px;
+    }
+
+    .sidebar .logo h2,
+    .sidebar-menu span{
+        display:none;
+    }
+
+    .main-content{
+        margin-left:90px;
+    }
+}
+
+@media(max-width:768px){
+
+    .main-content{
+        padding:18px;
+    }
+
+    .dashboard-grid{
+        grid-template-columns:1fr;
+    }
+
+    .topbar{
+        flex-direction:column;
+        gap:16px;
+        align-items:flex-start;
+    }
+}
+
+/* ======================================================
+   AUTH PAGE
+====================================================== */
+
+.auth-wrapper{
+
+    min-height:100vh;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+
+    background:#f5f7fa;
+}
+
+/* =========================
+   LEFT SIDE
+========================= */
+
+.auth-left{
+
+    position:relative;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.45),
+        rgba(0,0,0,.60)
+    ),
+    url('../images/campus-bg.jpg')
+    center center/cover no-repeat;
+
+    display:flex;
+    align-items:flex-end;
+
+    padding:50px;
+
+    overflow:hidden;
+}
+
+.overlay{
+
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,.55),
+    rgba(0,0,0,.65)
+    );
+}
+
+.auth-content{
+
+    position:relative;
+    z-index:2;
+
+    color:white;
+
+    max-width:420px;
+}
+
+.auth-logo{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    margin-bottom:40px;
+}
+
+.auth-logo h2{
+
+    font-size:28px;
+    font-weight:700;
+}
+
+.auth-logo p{
+
+    margin-top:4px;
+
+    color:rgba(255,255,255,.75);
+}
+
+.auth-text h1{
+
+    font-size:48px;
+    line-height:1.2;
+
+    margin-bottom:20px;
+}
+
+.auth-text h1 span{
+    color:#34d399;
+}
+
+.auth-text p{
+
+    font-size:17px;
+    line-height:1.8;
+
+    color:rgba(255,255,255,.82);
+}
+
+/* =========================
+   RIGHT SIDE
+========================= */
+
+.auth-right{
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:40px;
+}
+
+/* =========================
+   AUTH CARD
+========================= */
+
+.auth-card{
+
+    width:100%;
+    max-width:460px;
+
+    background:white;
+
+    border-radius:28px;
+
+    padding:40px;
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,.05);
+
+    border:1px solid #edf2f7;
+}
+
+.auth-top{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.auth-icon{
+
+    width:78px;
+    height:78px;
+
+    margin:auto;
+    margin-bottom:20px;
+
+    border-radius:50%;
+
+    background:#e7f8f1;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:#0f9d74;
+
+    font-size:32px;
+}
+
+.auth-top h2{
+
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.auth-top p{
+
+    color:#64748b;
+    font-size:15px;
+}
+
+/* =========================
+   INPUT GROUP
+========================= */
+
+.input-group{
+
+    position:relative;
+}
+
+.input-group i:first-child{
+
+    position:absolute;
+
+    left:16px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#94a3b8;
+}
+
+.input-group i:last-child{
+
+    position:absolute;
+
+    right:16px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#94a3b8;
+
+    cursor:pointer;
+}
+
+.input-group .form-control{
+
+    padding-left:48px;
+    padding-right:48px;
+}
+
+/* =========================
+   OPTIONS
+========================= */
+
+.auth-options{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-top:5px;
+    margin-bottom:25px;
+}
+
+.remember-me{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:14px;
+    color:#64748b;
+}
+
+.auth-options a{
+
+    text-decoration:none;
+
+    font-size:14px;
+    font-weight:600;
+
+    color:#0f9d74;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.auth-btn{
+
+    width:100%;
+
+    padding:15px;
+
+    border-radius:16px;
+
+    font-size:15px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.auth-footer{
+
+    margin-top:28px;
+
+    text-align:center;
+
+    font-size:14px;
+
+    color:#64748b;
+}
+
+.auth-footer a{
+
+    text-decoration:none;
+
+    color:#0f9d74;
+
+    font-weight:600;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:992px){
+
+    .auth-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .auth-left{
+        display:none;
+    }
+
+    .auth-right{
+        padding:25px;
+    }
+}
+
+
+
