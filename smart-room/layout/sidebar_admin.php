@@ -17,7 +17,7 @@
 
             <div>
 
-                <h2>Smart Campus</h2>
+                <h2>Smart Room Booking</h2>
 
                 <small style="color:#64748b;">
 
@@ -33,7 +33,7 @@
         <div class="sidebar-menu">
 
             <!-- DASHBOARD -->
-            <a href="/smart-room/admin/dashboard.php"
+            <a href="/utsuas-cloud-project/smart-room/admin/dashboard.php"
             class="<?= basename($_SERVER['PHP_SELF']) == 'dashboard.php' ? 'active' : '' ?>">
 
                 <i class="fa-solid fa-chart-line"></i>
@@ -43,7 +43,7 @@
             </a>
 
             <!-- MANAGE ROOMS -->
-            <a href="/smart-room/admin/rooms.php"
+            <a href="/utsuas-cloud-project/smart-room/admin/rooms.php"
             class="<?= basename($_SERVER['PHP_SELF']) == 'rooms.php' ? 'active' : '' ?>">
 
                 <i class="fa-solid fa-door-open"></i>
@@ -53,7 +53,7 @@
             </a>
 
             <!-- BOOKINGS -->
-            <a href="/smart-room/admin/bookings.php"
+            <a href="/utsuas-cloud-project/smart-room/admin/bookings.php"
             class="<?= basename($_SERVER['PHP_SELF']) == 'bookings.php' ? 'active' : '' ?>">
 
                 <i class="fa-solid fa-calendar-check"></i>
@@ -63,7 +63,7 @@
             </a>
 
             <!-- USERS -->
-            <a href="/smart-room/admin/users.php"
+            <a href="/utsuas-cloud-project/smart-room/admin/users.php"
             class="<?= basename($_SERVER['PHP_SELF']) == 'users.php' ? 'active' : '' ?>">
 
                 <i class="fa-solid fa-users"></i>
@@ -73,7 +73,7 @@
             </a>
 
             <!-- REPORTS -->
-            <a href="/smart-room/admin/reports.php"
+            <a href="/utsuas-cloud-project/smart-room/admin/reports.php"
             class="<?= basename($_SERVER['PHP_SELF']) == 'reports.php' ? 'active' : '' ?>">
 
                 <i class="fa-solid fa-chart-pie"></i>
@@ -83,7 +83,7 @@
             </a>
 
             <!-- PROFILE -->
-            <a href="/smart-room/admin/profile.php"
+            <a href="/utsuas-cloud-project/smart-room/admin/profile.php"
             class="<?= basename($_SERVER['PHP_SELF']) == 'profile.php' ? 'active' : '' ?>">
 
                 <i class="fa-solid fa-user"></i>
@@ -93,7 +93,7 @@
             </a>
 
             <!-- SETTINGS -->
-            <a href="/smart-room/admin/settings.php"
+            <a href="/utsuas-cloud-project/smart-room/admin/settings.php"
             class="<?= basename($_SERVER['PHP_SELF']) == 'settings.php' ? 'active' : '' ?>">
 
                 <i class="fa-solid fa-gear"></i>
@@ -103,7 +103,7 @@
             </a>
 
             <!-- HELP -->
-            <a href="/smart-room/admin/help.php"
+            <a href="/utsuas-cloud-project/smart-room/admin/help.php"
             class="<?= basename($_SERVER['PHP_SELF']) == 'help.php' ? 'active' : '' ?>">
 
                 <i class="fa-solid fa-circle-question"></i>
@@ -119,7 +119,7 @@
     <!-- LOGOUT -->
     <div class="sidebar-menu">
 
-        <a href="/smart-room/auth/login.php">
+        <a href="/utsuas-cloud-project/smart-room/auth/logout.php">
 
             <i class="fa-solid fa-right-from-bracket"></i>
 

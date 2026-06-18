@@ -17,7 +17,7 @@
 
             <div>
 
-                <h2>Smart Campus</h2>
+                <h2>Smart Room Booking</h2>
 
                 <small style="color:#64748b;">
                     Room Booking
@@ -31,7 +31,7 @@
         <div class="sidebar-menu">
 
             <!-- DASHBOARD -->
-            <a href="/smart-room/user/dashboard.php"
+            <a href="/utsuas-cloud-project/smart-room/user/dashboard.php"
             class="<?= ($current_page == 'dashboard.php') ? 'active' : '' ?>">
 
                 <i class="fa-solid fa-house"></i>
@@ -41,7 +41,7 @@
             </a>
 
             <!-- ROOMS -->
-            <a href="/smart-room/user/rooms.php"
+            <a href="/utsuas-cloud-project/smart-room/user/rooms.php"
             class="<?= ($current_page == 'rooms.php') ? 'active' : '' ?>">
 
                 <i class="fa-solid fa-door-open"></i>
@@ -51,7 +51,7 @@
             </a>
 
             <!-- BOOK ROOM -->
-            <a href="/smart-room/user/booking.php"
+            <a href="/utsuas-cloud-project/smart-room/user/booking.php"
             class="<?= ($current_page == 'booking.php') ? 'active' : '' ?>">
 
                 <i class="fa-solid fa-calendar-check"></i>
@@ -61,7 +61,7 @@
             </a>
 
             <!-- HISTORY -->
-            <a href="/smart-room/user/history.php"
+            <a href="/utsuas-cloud-project/smart-room/user/history.php"
             class="<?= ($current_page == 'history.php') ? 'active' : '' ?>">
 
                 <i class="fa-solid fa-clock-rotate-left"></i>
@@ -71,7 +71,7 @@
             </a>
 
             <!-- PROFILE -->
-            <a href="/smart-room/user/profile.php"
+            <a href="/utsuas-cloud-project/smart-room/user/profile.php"
             class="<?= ($current_page == 'profile.php') ? 'active' : '' ?>">
 
                 <i class="fa-solid fa-user"></i>
@@ -81,7 +81,7 @@
             </a>
 
             <!-- HELP -->
-            <a href="/smart-room/user/help.php"
+            <a href="/utsuas-cloud-project/smart-room/user/help.php"
             class="<?= ($current_page == 'help.php') ? 'active' : '' ?>">
 
                 <i class="fa-solid fa-circle-question"></i>
@@ -94,16 +94,17 @@
 
     </div>
 
-    <!-- LOGOUT -->
+     <!-- LOGOUT -->
     <div class="sidebar-menu">
 
-        <a href="/smart-room/auth/login.php">
+        <a href="/utsuas-cloud-project/smart-room/auth/logout.php">
 
             <i class="fa-solid fa-right-from-bracket"></i>
 
             <span>Logout</span>
 
         </a>
+
 
     </div>
 

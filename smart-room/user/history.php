@@ -1,188 +1,243 @@
+<?php
+
+session_start();
+include '../config/database.php';
+
+$user_id = $_SESSION['id'] ?? 0;
+
+$search = $_GET['search'] ?? '';
+
+$where = '';
+
+if (!empty($search)) {
+
+    $search = mysqli_real_escape_string($conn, $search);
+
+    $where = "
+    AND (
+        r.nama_ruangan LIKE '%$search%'
+        OR b.tujuan LIKE '%$search%'
+        OR b.status LIKE '%$search%'
+    )";
+}
+
+/* SUMMARY */
+
+$totalBooking = mysqli_num_rows(
+    mysqli_query(
+        $conn,
+        "SELECT *
+        FROM bookings
+        WHERE user_id='$user_id'"
+    )
+);
+
+$totalApproved = mysqli_num_rows(
+    mysqli_query(
+        $conn,
+        "SELECT *
+        FROM bookings
+        WHERE user_id='$user_id'
+        AND status='Approved'"
+    )
+);
+
+$totalPending = mysqli_num_rows(
+    mysqli_query(
+        $conn,
+        "SELECT *
+        FROM bookings
+        WHERE user_id='$user_id'
+        AND status='Pending'"
+    )
+);
+
+/* HISTORY */
+
+$history = mysqli_query(
+    $conn,
+    "SELECT
+        b.*,
+        r.nama_ruangan
+    FROM bookings b
+    JOIN rooms r
+        ON b.room_id = r.id
+    WHERE b.user_id='$user_id'
+    $where
+    ORDER BY b.id DESC"
+);
+
+?>
+
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
     content="width=device-width, initial-scale=1.0">
 
-    <title>Booking History | Smart Campus</title>
+```
+<title>Booking History | Smart Room Booking</title>
 
-    <!-- GLOBAL CSS -->
-    <link rel="stylesheet"
-    href="../assets/css/style.css">
+<link rel="stylesheet"
+href="../assets/css/style.css">
 
-    <!-- FONT AWESOME -->
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+```
 
 </head>
 <body>
 
 <div class="main-container">
 
-   <?php include '../layout/sidebar_user.php'; ?>
-   
-    <!-- =========================================
-         MAIN CONTENT
-    ========================================== -->
+```
+<?php include '../layout/sidebar_user.php'; ?>
 
-    <div class="main-content">
+<div class="main-content">
 
-        <!-- =========================================
-             TOPBAR
-        ========================================== -->
+    <!-- TOPBAR -->
 
-        <div class="topbar">
+    <div class="topbar">
 
-            <div class="topbar-title">
+        <div class="topbar-title">
 
-                <h1>Booking History</h1>
+            <h1>Booking History</h1>
 
-                <p>
-                    View all your room booking activities.
+            <p>
+                View all your room booking activities.
+            </p>
+
+        </div>
+
+        <div class="profile-box">
+
+            <i class="fa-regular fa-bell"
+            style="font-size:20px;color:#64748b;"></i>
+
+            <img src="https://i.pravatar.cc/100"
+            alt="">
+
+            <div>
+
+                <strong>User</strong>
+
+                <p style="
+                font-size:13px;
+                color:#64748b;
+                margin-top:3px;">
+
+                    Student
+
                 </p>
 
             </div>
 
-            <div class="profile-box">
+        </div>
 
-                <i class="fa-regular fa-bell"
-                style="font-size:20px;color:#64748b;"></i>
+    </div>
 
-                <img src="https://i.pravatar.cc/100"
-                alt="">
+    <!-- SUMMARY -->
 
-                <div>
+    <div class="dashboard-grid">
 
-                    <strong>John Doe</strong>
+        <div class="card stat-card">
 
-                    <p style="
-                    font-size:13px;
-                    color:#64748b;
-                    margin-top:3px;">
+            <div class="stat-icon">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
 
-                        Student
+            <div class="stat-info">
 
-                    </p>
+                <h3><?= $totalBooking ?></h3>
 
-                </div>
+                <p>Total Bookings</p>
 
             </div>
 
         </div>
 
-        <!-- =========================================
-             SUMMARY CARDS
-        ========================================== -->
+        <div class="card stat-card">
 
-        <div class="dashboard-grid">
+            <div class="stat-icon"
+            style="
+            background:#ecfdf5;
+            color:#10b981;">
 
-            <!-- TOTAL -->
-            <div class="card stat-card">
-
-                <div class="stat-icon">
-                    <i class="fa-solid fa-calendar-days"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <h3>12</h3>
-
-                    <p>Total Bookings</p>
-
-                </div>
+                <i class="fa-solid fa-circle-check"></i>
 
             </div>
 
-            <!-- APPROVED -->
-            <div class="card stat-card">
+            <div class="stat-info">
 
-                <div class="stat-icon"
-                style="
-                background:#ecfdf5;
-                color:#10b981;">
+                <h3><?= $totalApproved ?></h3>
 
-                    <i class="fa-solid fa-circle-check"></i>
-
-                </div>
-
-                <div class="stat-info">
-
-                    <h3>8</h3>
-
-                    <p>Approved</p>
-
-                </div>
-
-            </div>
-
-            <!-- PENDING -->
-            <div class="card stat-card">
-
-                <div class="stat-icon"
-                style="
-                background:#fffbeb;
-                color:#f59e0b;">
-
-                    <i class="fa-solid fa-clock"></i>
-
-                </div>
-
-                <div class="stat-info">
-
-                    <h3>3</h3>
-
-                    <p>Pending</p>
-
-                </div>
+                <p>Approved</p>
 
             </div>
 
         </div>
 
-        <!-- =========================================
-             HISTORY TABLE
-        ========================================== -->
+        <div class="card stat-card">
 
-        <div class="table-container">
+            <div class="stat-icon"
+            style="
+            background:#fffbeb;
+            color:#f59e0b;">
 
-            <!-- HEADER -->
-            <div style="
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            margin-bottom:25px;
-            flex-wrap:wrap;
-            gap:15px;">
-
-                <div>
-
-                    <h2 style="
-                    font-size:24px;
-                    margin-bottom:6px;">
-
-                        Recent Booking History
-
-                    </h2>
-
-                    <p style="color:#64748b;">
-
-                        Track your latest room reservations.
-
-                    </p>
-
-                </div>
-
-                <button class="btn btn-primary">
-
-                    <i class="fa-solid fa-download"></i>
-                    Download Report
-
-                </button>
+                <i class="fa-solid fa-clock"></i>
 
             </div>
 
-            <!-- SEARCH -->
+            <div class="stat-info">
+
+                <h3><?= $totalPending ?></h3>
+
+                <p>Pending</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-container">
+
+        <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:25px;
+        flex-wrap:wrap;
+        gap:15px;">
+
+            <div>
+
+                <h2 style="
+                font-size:24px;
+                margin-bottom:6px;">
+
+                    Recent Booking History
+
+                </h2>
+
+                <p style="color:#64748b;">
+
+                    Track your latest room reservations.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <form method="GET">
+
             <div style="
             margin-bottom:20px;
             position:relative;">
@@ -195,176 +250,162 @@
                 transform:translateY(-50%);
                 color:#94a3b8;"></i>
 
-                <input type="text"
+                <input
+                type="text"
+                name="search"
+                value="<?= htmlspecialchars($_GET['search'] ?? '') ?>"
                 class="form-control"
                 placeholder="Search booking history..."
                 style="padding-left:50px;">
 
             </div>
 
-            <!-- TABLE -->
-            <table>
+        </form>
+
+        <!-- TABLE -->
+
+        <table>
+
+            <tr>
+
+                <th>Room</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Purpose</th>
+                <th>Status</th>
+                <th>Action</th>
+
+            </tr>
+
+            <?php if(mysqli_num_rows($history) > 0): ?>
+
+                <?php while($row = mysqli_fetch_assoc($history)): ?>
 
                 <tr>
 
-                    <th>Room</th>
-                    <th>Date</th>
-                    <th>Time</th>
-                    <th>Purpose</th>
-                    <th>Status</th>
-                    <th>Action</th>
+                    <td>
+                        <?= htmlspecialchars($row['nama_ruangan']) ?>
+                    </td>
 
-                </tr>
+                    <td>
+                        <?= date(
+                            'd M Y',
+                            strtotime($row['tanggal'])
+                        ) ?>
+                    </td>
 
-                <!-- ROW 1 -->
-                <tr>
+                    <td>
+                        <?= substr($row['jam'],0,5) ?>
+                        -
+                        <?= substr($row['jam_selesai'],0,5) ?>
+                    </td>
 
-                    <td>Conference Room A</td>
-
-                    <td>20 May 2026</td>
-
-                    <td>10:00 - 12:00</td>
-
-                    <td>Project Meeting</td>
+                    <td>
+                        <?= htmlspecialchars($row['tujuan']) ?>
+                    </td>
 
                     <td>
 
-                        <span class="badge badge-success">
-                            Approved
-                        </span>
+                        <?php if($row['status']=='Approved'): ?>
+
+                            <span class="badge badge-success">
+                                Approved
+                            </span>
+
+                        <?php elseif($row['status']=='Pending'): ?>
+
+                            <span class="badge badge-warning">
+                                Pending
+                            </span>
+
+                        <?php else: ?>
+
+                            <span class="badge badge-danger">
+                                Rejected
+                            </span>
+
+                        <?php endif; ?>
 
                     </td>
 
                     <td>
 
-                        <button class="btn"
-                        style="
-                        background:#ecfdf5;
-                        color:#10b981;
-                        padding:10px 16px;
-                        font-size:13px;">
+                        <?php if($row['status']=='Approved'): ?>
 
-                            Details
+                            <a
+                            href="booking_detail.php?id=<?= $row['id'] ?>"
+                            class="btn"
+                            style="
+                            background:#ecfdf5;
+                            color:#10b981;
+                            padding:10px 16px;
+                            font-size:13px;">
 
-                        </button>
+                                Details
 
-                    </td>
+                            </a>
 
-                </tr>
+                        <?php elseif($row['status']=='Pending'): ?>
 
-                <!-- ROW 2 -->
-                <tr>
+                            <button
+                            type="button"
+                            class="btn"
+                            style="
+                            background:#fef3c7;
+                            color:#d97706;
+                            padding:10px 16px;
+                            font-size:13px;">
 
-                    <td>Study Room B</td>
+                                Waiting
 
-                    <td>18 May 2026</td>
+                            </button>
 
-                    <td>13:00 - 15:00</td>
+                        <?php else: ?>
 
-                    <td>Study Group</td>
+                            <button
+                            type="button"
+                            class="btn"
+                            style="
+                            background:#fee2e2;
+                            color:#dc2626;
+                            padding:10px 16px;
+                            font-size:13px;">
 
-                    <td>
+                                Rejected
 
-                        <span class="badge badge-warning">
-                            Pending
-                        </span>
+                            </button>
 
-                    </td>
-
-                    <td>
-
-                        <button class="btn"
-                        style="
-                        background:#fef3c7;
-                        color:#d97706;
-                        padding:10px 16px;
-                        font-size:13px;">
-
-                            Waiting
-
-                        </button>
-
-                    </td>
-
-                </tr>
-
-                <!-- ROW 3 -->
-                <tr>
-
-                    <td>Seminar Hall</td>
-
-                    <td>15 May 2026</td>
-
-                    <td>09:00 - 11:00</td>
-
-                    <td>Campus Workshop</td>
-
-                    <td>
-
-                        <span class="badge badge-danger">
-                            Rejected
-                        </span>
-
-                    </td>
-
-                    <td>
-
-                        <button class="btn"
-                        style="
-                        background:#fee2e2;
-                        color:#dc2626;
-                        padding:10px 16px;
-                        font-size:13px;">
-
-                            Rejected
-
-                        </button>
-
-                    </td>
-
-                </tr>
-
-                <!-- ROW 4 -->
-                <tr>
-
-                    <td>Discussion Room</td>
-
-                    <td>12 May 2026</td>
-
-                    <td>14:00 - 16:00</td>
-
-                    <td>Research Discussion</td>
-
-                    <td>
-
-                        <span class="badge badge-success">
-                            Approved
-                        </span>
-
-                    </td>
-
-                    <td>
-
-                        <button class="btn"
-                        style="
-                        background:#ecfdf5;
-                        color:#10b981;
-                        padding:10px 16px;
-                        font-size:13px;">
-
-                            Details
-
-                        </button>
+                        <?php endif; ?>
 
                     </td>
 
                 </tr>
 
-            </table>
+                <?php endwhile; ?>
 
-        </div>
+            <?php else: ?>
+
+                <tr>
+
+                    <td colspan="6"
+                    style="
+                    text-align:center;
+                    padding:40px;">
+
+                        No booking history found
+
+                    </td>
+
+                </tr>
+
+            <?php endif; ?>
+
+        </table>
 
     </div>
+
+</div>
+```
 
 </div>
 

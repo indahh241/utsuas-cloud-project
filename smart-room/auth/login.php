@@ -1,81 +1,6 @@
 <?php
 
 session_start();
-
-include '../config/database.php';
-
-if(isset($_POST['login'])){
-
-    $email    = mysqli_real_escape_string($conn,$_POST['email']);
-    $password = mysqli_real_escape_string($conn,$_POST['password']);
-
-    $query = mysqli_query($conn,
-    "SELECT * FROM users
-    WHERE email='$email'
-    AND password='$password'");
-
-    if(mysqli_num_rows($query) > 0){
-
-        $user = mysqli_fetch_assoc($query);
-
-        $_SESSION['id'] = $user['id'];
-        $_SESSION['nama'] = $user['nama'];
-        $_SESSION['role'] = $user['role'];
-
-        if($user['role'] == 'admin'){
-
-            header("Location: ../admin/dashboard.php");
-
-        }else{
-
-            header("Location: ../user/dashboard.php");
-
-        }
-
-        exit;
-
-    }else{
-
-        echo "<script>
-        alert('Email atau Password salah!');
-        </script>";
-
-    }
-
-}
-
-?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-    content="width=device-width, initial-scale=1.0">
-
-    <title>Login | Smart Campus</title>
-
-    <!-- GLOBAL CSS -->
-    <link rel="stylesheet"
-    href="../assets/css/style.css">
-
-    <!-- FONT AWESOME -->
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-</head>
-<body>
-
-<!-- =========================================
-     LOGIN PAGE
-========================================= -->
-
-<div class="auth-wrapper">
-
-    <?php
-
-session_start();
-
 include '../config/database.php';
 
 /*
@@ -87,15 +12,10 @@ include '../config/database.php';
 if(isset($_SESSION['id'])){
 
     if($_SESSION['role'] == 'admin'){
-
         header("Location: ../admin/dashboard.php");
-
     }else{
-
         header("Location: ../user/dashboard.php");
-
     }
-
     exit;
 }
 
@@ -109,7 +29,7 @@ $error = "";
 
 if(isset($_POST['login'])){
 
-    $email = trim($_POST['email']);
+    $email    = trim($_POST['email']);
     $password = trim($_POST['password']);
 
     if(empty($email) || empty($password)){
@@ -118,35 +38,63 @@ if(isset($_POST['login'])){
 
     }else{
 
-        $email = mysqli_real_escape_string($conn,$email);
-        $password = mysqli_real_escape_string($conn,$password);
+        $email = mysqli_real_escape_string($conn, $email);
 
         $query = mysqli_query(
             $conn,
-            "SELECT * FROM users
-             WHERE email='$email'
-             AND password='$password'"
+            "SELECT * FROM users WHERE email='$email' LIMIT 1"
         );
 
         if(mysqli_num_rows($query) > 0){
 
             $user = mysqli_fetch_assoc($query);
 
-            $_SESSION['id']   = $user['id'];
-            $_SESSION['nama'] = $user['nama'];
-            $_SESSION['role'] = $user['role'];
+            $loginSuccess = false;
 
-            if($user['role'] == 'admin'){
+            // Password sudah hash
+            if(password_verify($password, $user['password'])){
 
-                header("Location: ../admin/dashboard.php");
+                $loginSuccess = true;
+
+            }
+            // Password lama (plaintext)
+            elseif($password === $user['password']){
+
+                $newHash = password_hash(
+                    $password,
+                    PASSWORD_DEFAULT
+                );
+
+                mysqli_query(
+                    $conn,
+                    "UPDATE users
+                     SET password='$newHash'
+                     WHERE id=".$user['id']
+                );
+
+                $loginSuccess = true;
+            }
+
+            if($loginSuccess){
+
+                session_regenerate_id(true);
+
+                $_SESSION['id']   = $user['id'];
+                $_SESSION['nama'] = $user['nama'];
+                $_SESSION['role'] = $user['role'];
+
+                if($user['role'] == 'admin'){
+                    header("Location: ../admin/dashboard.php");
+                }else{
+                    header("Location: ../user/dashboard.php");
+                }
+                exit;
 
             }else{
 
-                header("Location: ../user/dashboard.php");
+                $error = "Invalid email or password.";
 
             }
-
-            exit;
 
         }else{
 
@@ -159,198 +107,178 @@ if(isset($_POST['login'])){
 ?>
 
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Smart Room Booking</title>
 
-<meta charset="UTF-8">
+    <link rel="stylesheet" href="../assets/css/style.css">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>Login | Smart Campus</title>
-
-<link rel="stylesheet"
-href="../assets/css/style.css">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 
 <div class="auth-wrapper">
 
-```
-<!-- LEFT SIDE -->
+    <!-- LEFT SIDE -->
+    <div class="auth-left">
 
-<div class="auth-left">
+        <div class="overlay"></div>
 
-    <div class="overlay"></div>
+        <div class="auth-content">
 
-    <div class="auth-content">
+            <div class="auth-logo">
 
-        <div class="auth-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
 
-            <div class="logo-icon">
-                <i class="fa-solid fa-building-columns"></i>
-            </div>
-
-            <div>
-
-                <h2>SMART CAMPUS</h2>
-
-                <p>Room Booking System</p>
+                <div>
+                    <h2>Smart Room Booking</h2>
+                    <p>Room Booking System</p>
+                </div>
 
             </div>
 
-        </div>
+            <div class="auth-text">
 
-        <div class="auth-text">
+                <h1>
+                    Book rooms.
+                    <br>
+                    Simplify campus life.
+                </h1>
 
-            <h1>
-                Book rooms.
-                <br>
-                Simplify campus life.
-            </h1>
+                <p>
+                    A smart and modern platform to manage
+                    campus room bookings quickly,
+                    efficiently, and professionally.
+                </p>
 
-            <p>
-                A smart and modern platform to manage
-                campus room bookings quickly,
-                efficiently, and professionally.
-            </p>
+            </div>
 
         </div>
 
     </div>
 
-</div>
+    <!-- RIGHT SIDE -->
+    <div class="auth-right">
 
-<!-- RIGHT SIDE -->
+        <div class="auth-card">
 
-<div class="auth-right">
+            <div class="auth-top">
 
-    <div class="auth-card">
+                <div class="auth-icon">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
 
-        <div class="auth-top">
+                <h2>Welcome Back</h2>
 
-            <div class="auth-icon">
-
-                <i class="fa-solid fa-building-columns"></i>
-
-            </div>
-
-            <h2>Welcome Back</h2>
-
-            <p>
-                Login to your account
-            </p>
-
-        </div>
-
-        <?php if(!empty($error)){ ?>
-
-            <div style="
-            background:#fee2e2;
-            color:#b91c1c;
-            padding:14px;
-            border-radius:12px;
-            margin-bottom:20px;
-            text-align:center;
-            font-size:14px;">
-
-                <?php echo $error; ?>
+                <p>Login to your account</p>
 
             </div>
 
-        <?php } ?>
+            <?php if(!empty($error)){ ?>
 
-        <form method="POST">
+                <div style="
+                background:#fee2e2;
+                color:#b91c1c;
+                padding:14px;
+                border-radius:12px;
+                margin-bottom:20px;
+                text-align:center;
+                font-size:14px;">
 
-            <div class="form-group">
-
-                <label>Email</label>
-
-                <div class="input-group">
-
-                    <i class="fa-regular fa-envelope"></i>
-
-                    <input
-                    type="email"
-                    name="email"
-                    class="form-control"
-                    placeholder="Enter your email"
-                    required>
+                    <?= $error ?>
 
                 </div>
 
-            </div>
+            <?php } ?>
 
-            <div class="form-group">
+            <form method="POST">
 
-                <label>Password</label>
+                <div class="form-group">
 
-                <div class="input-group">
+                    <label>Email</label>
 
-                    <i class="fa-solid fa-lock"></i>
+                    <div class="input-group">
 
-                    <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    class="form-control"
-                    placeholder="Enter your password"
-                    required>
+                        <i class="fa-regular fa-envelope"></i>
 
-                    <i
-                    class="fa-regular fa-eye"
-                    onclick="togglePassword()"></i>
+                        <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="Enter your email"
+                        required>
+
+                    </div>
 
                 </div>
 
-            </div>
+                <div class="form-group">
 
-            <div class="auth-options">
+                    <label>Password</label>
 
-                <label class="remember-me">
+                    <div class="input-group">
 
-                    <input type="checkbox">
+                        <i class="fa-solid fa-lock"></i>
 
-                    Remember me
+                        <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Enter your password"
+                        required>
 
-                </label>
+                        <i class="fa-regular fa-eye"
+                        onclick="togglePassword()"
+                        style="cursor:pointer;"></i>
 
-                <a href="forgot_password.php">
-                    Forgot password?
+                    </div>
+
+                </div>
+
+                <div class="auth-options">
+
+                    <label class="remember-me">
+
+                        <input type="checkbox">
+
+                        Remember me
+
+                    </label>
+
+                    <a href="forgot_password.php" class="forgot-link"> Forgot Password? </a>
+
+                </div>
+
+                <button
+                type="submit"
+                name="login"
+                class="btn btn-primary auth-btn">
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+
+                Don't have an account?
+
+                <a href="register.php">
+                    Register here
                 </a>
 
             </div>
 
-            <button
-            type="submit"
-            name="login"
-            class="btn btn-primary auth-btn">
-
-                Login
-
-            </button>
-
-        </form>
-
-        <div class="auth-footer">
-
-            Don't have an account?
-
-            <a href="register.php">
-                Register here
-            </a>
-
         </div>
 
     </div>
-
-</div>
-```
 
 </div>
 
@@ -358,18 +286,14 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
 function togglePassword(){
 
-    const password =
-    document.getElementById('password');
+    const password = document.getElementById('password');
 
     if(password.type === 'password'){
-
         password.type = 'text';
-
     }else{
-
         password.type = 'password';
-
     }
+
 }
 
 </script>

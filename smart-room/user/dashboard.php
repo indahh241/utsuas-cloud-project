@@ -1,13 +1,43 @@
+<?php
+include '../config/database.php';
+
+session_start();
+
+if (!isset($_SESSION['id']) || $_SESSION['role'] != 'user') {
+    header("Location: ../auth/login.php");
+    exit;
+}
+
+$user_id = $_SESSION['id'];
+
+// Statistik
+$total_rooms = mysqli_fetch_assoc(
+    mysqli_query($conn, "SELECT COUNT(*) as total FROM rooms WHERE status='Tersedia'")
+)['total'];
+
+$total_approved = mysqli_fetch_assoc(
+    mysqli_query($conn, "SELECT COUNT(*) as total FROM bookings WHERE user_id='$user_id' AND status='Approved'")
+)['total'];
+
+$total_pending = mysqli_fetch_assoc(
+    mysqli_query($conn, "SELECT COUNT(*) as total FROM bookings WHERE user_id='$user_id' AND status='Pending'")
+)['total'];
+
+$recent_bookings = mysqli_query($conn, "
+    SELECT
+        bookings.*,
+        rooms.nama_ruangan
+    FROM bookings
+    JOIN rooms ON bookings.room_id = rooms.id
+    WHERE bookings.user_id='$user_id'
+    ORDER BY bookings.created_at DESC
+    LIMIT 5
+");
+?>
+
 <?php include '../layout/header.php'; ?>
-
 <?php include '../layout/sidebar_user.php'; ?>
-
 <?php include '../layout/navbar.php'; ?>
-
-
-<!-- =========================================
-     DASHBOARD CONTENT
-========================================= -->
 
 <!-- =========================================
      STATISTIC CARDS
@@ -15,75 +45,57 @@
 
 <div class="dashboard-grid">
 
-    <!-- CARD 1 -->
     <div class="card stat-card">
 
         <div>
-
             <div class="stat-icon">
                 <i class="fa-solid fa-door-open"></i>
             </div>
-
         </div>
 
         <div class="stat-info">
-
-            <h3>24</h3>
-
+            <h3><?= $total_rooms ?></h3>
             <p>Available Rooms</p>
-
         </div>
 
     </div>
 
-    <!-- CARD 2 -->
     <div class="card stat-card">
 
         <div>
-
             <div class="stat-icon"
-            style="
-            background:#eef4ff;
-            color:#2563eb;">
+                style="
+                background:#eef4ff;
+                color:#2563eb;">
 
                 <i class="fa-solid fa-calendar-days"></i>
 
             </div>
-
         </div>
 
         <div class="stat-info">
-
-            <h3>8</h3>
-
-            <p>Active Bookings</p>
-
+            <h3><?= $total_approved ?></h3>
+            <p>Approved Bookings</p>
         </div>
 
     </div>
 
-    <!-- CARD 3 -->
     <div class="card stat-card">
 
         <div>
-
             <div class="stat-icon"
-            style="
-            background:#fff7ed;
-            color:#ea580c;">
+                style="
+                background:#fff7ed;
+                color:#ea580c;">
 
                 <i class="fa-regular fa-clock"></i>
 
             </div>
-
         </div>
 
         <div class="stat-info">
-
-            <h3>5</h3>
-
+            <h3><?= $total_pending ?></h3>
             <p>Pending Requests</p>
-
         </div>
 
     </div>
@@ -96,102 +108,102 @@
 
 <div class="dashboard-grid">
 
-    <!-- BOOK ROOM -->
-    <div class="card"
-    style="
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    background:#f6fffb;">
+    <a href="book_room.php"
+       style="text-decoration:none;color:inherit;">
 
-        <div style="
-        display:flex;
-        gap:18px;
-        align-items:center;">
+        <div class="card"
+            style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:#f6fffb;">
 
-            <div class="stat-icon">
+            <div style="
+            display:flex;
+            gap:18px;
+            align-items:center;">
 
-                <i class="fa-solid fa-bookmark"></i>
+                <div class="stat-icon">
+                    <i class="fa-solid fa-bookmark"></i>
+                </div>
+
+                <div>
+
+                    <h3 style="
+                    font-size:20px;
+                    margin-bottom:5px;">
+
+                        Book Room
+
+                    </h3>
+
+                    <p style="color:#64748b;">
+                        Find and reserve available room
+                    </p>
+
+                </div>
 
             </div>
 
-            <div>
-
-                <h3 style="
-                font-size:20px;
-                margin-bottom:5px;">
-
-                    Book Room
-
-                </h3>
-
-                <p style="color:#64748b;">
-
-                    Find and reserve available room
-
-                </p>
-
-            </div>
+            <i class="fa-solid fa-chevron-right"
+                style="
+                color:#64748b;
+                font-size:18px;"></i>
 
         </div>
 
-        <i class="fa-solid fa-chevron-right"
-        style="
-        color:#64748b;
-        font-size:18px;"></i>
+    </a>
 
-    </div>
+    <a href="my_bookings.php"
+       style="text-decoration:none;color:inherit;">
 
-    <!-- HISTORY -->
-    <div class="card"
-    style="
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    background:#f6fffb;">
+        <div class="card"
+            style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:#f6fffb;">
 
-        <div style="
-        display:flex;
-        gap:18px;
-        align-items:center;">
+            <div style="
+            display:flex;
+            gap:18px;
+            align-items:center;">
 
-            <div class="stat-icon">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
 
-                <i class="fa-solid fa-clock-rotate-left"></i>
+                <div>
 
-            </div>
+                    <h3 style="
+                    font-size:20px;
+                    margin-bottom:5px;">
 
-            <div>
+                        My Bookings
 
-                <h3 style="
-                font-size:20px;
-                margin-bottom:5px;">
+                    </h3>
 
-                    My Bookings
+                    <p style="color:#64748b;">
+                        Check your booking history
+                    </p>
 
-                </h3>
-
-                <p style="color:#64748b;">
-
-                    Check your booking history
-
-                </p>
+                </div>
 
             </div>
+
+            <i class="fa-solid fa-chevron-right"
+                style="
+                color:#64748b;
+                font-size:18px;"></i>
 
         </div>
 
-        <i class="fa-solid fa-chevron-right"
-        style="
-        color:#64748b;
-        font-size:18px;"></i>
-
-    </div>
+    </a>
 
 </div>
 
 <!-- =========================================
-     RECENT BOOKINGS TABLE
+     RECENT BOOKINGS
 ========================================= -->
 
 <div class="table-container">
@@ -203,91 +215,96 @@
     margin-bottom:20px;">
 
         <h2 style="font-size:22px;">
-
             Recent Bookings
-
         </h2>
 
-        <button class="btn btn-primary">
-
+        <a href="history.php" class="btn btn-primary">
             View All
-
-        </button>
+        </a>
 
     </div>
 
     <table>
 
         <tr>
-
             <th>Room Name</th>
             <th>Date</th>
             <th>Time</th>
             <th>Purpose</th>
             <th>Status</th>
-
         </tr>
 
-        <tr>
+        <?php if(mysqli_num_rows($recent_bookings) > 0): ?>
 
-            <td>Conference Room A</td>
-            <td>20 May 2026</td>
-            <td>10:00 - 12:00</td>
-            <td>Project Meeting</td>
+            <?php while($row = mysqli_fetch_assoc($recent_bookings)): ?>
 
-            <td>
+            <tr>
 
-                <span class="badge badge-success">
+                <td>
+                    <?= htmlspecialchars($row['nama_ruangan']) ?>
+                </td>
 
-                    Approved
+                <td>
+                    <?= date('d M Y', strtotime($row['tanggal'])) ?>
+                </td>
 
-                </span>
+                <td>
+                    <?= substr($row['jam'],0,5) ?>
+                    -
+                    <?= substr($row['jam_selesai'],0,5) ?>
+                </td>
 
-            </td>
+                <td>
+                    <?= htmlspecialchars($row['tujuan']) ?>
+                </td>
 
-        </tr>
+                <td>
 
-        <tr>
+                    <?php if($row['status'] == 'Approved'): ?>
 
-            <td>Seminar Hall</td>
-            <td>18 May 2026</td>
-            <td>13:00 - 15:00</td>
-            <td>Workshop</td>
+                        <span class="badge badge-success">
+                            Approved
+                        </span>
 
-            <td>
+                    <?php elseif($row['status'] == 'Rejected'): ?>
 
-                <span class="badge badge-warning">
+                        <span class="badge badge-danger">
+                            Rejected
+                        </span>
 
-                    Pending
+                    <?php else: ?>
 
-                </span>
+                        <span class="badge badge-warning">
+                            Pending
+                        </span>
 
-            </td>
+                    <?php endif; ?>
 
-        </tr>
+                </td>
 
-        <tr>
+            </tr>
 
-            <td>Study Room 2</td>
-            <td>17 May 2026</td>
-            <td>09:00 - 10:00</td>
-            <td>Discussion</td>
+            <?php endwhile; ?>
 
-            <td>
+        <?php else: ?>
 
-                <span class="badge badge-danger">
+            <tr>
 
-                    Rejected
+                <td colspan="5"
+                    style="
+                    text-align:center;
+                    padding:20px;">
 
-                </span>
+                    Belum ada data booking
 
-            </td>
+                </td>
 
-        </tr>
+            </tr>
+
+        <?php endif; ?>
 
     </table>
 
 </div>
-
 
 <?php include '../layout/footer.php'; ?>

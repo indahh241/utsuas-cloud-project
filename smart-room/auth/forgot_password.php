@@ -64,7 +64,7 @@ if(isset($_POST['reset'])){
     <meta name="viewport"
     content="width=device-width, initial-scale=1.0">
 
-    <title>Forgot Password | Smart Campus</title>
+    <title>Forgot Password | Smart Room Booking</title>
 
     <!-- GLOBAL CSS -->
     <link rel="stylesheet"
@@ -101,7 +101,7 @@ if(isset($_POST['reset'])){
 
                 <div>
 
-                    <h2>SMART CAMPUS</h2>
+                    <h2>Smart Room Booking</h2>
 
                     <p>
                         Room Booking System
@@ -152,7 +152,7 @@ if(isset($_POST['reset'])){
                 <h2>Forgot Password</h2>
 
                 <p>
-                    Reset your Smart Campus account password
+                    Reset your Smart Room Booking account password
                 </p>
 
             </div>

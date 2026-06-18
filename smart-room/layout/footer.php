@@ -1,28 +1,17 @@
-<!-- =========================================
-     FOOTER
-========================================= -->
+<!-- FOOTER -->
 
 <div style="
 margin-top:30px;
-
 background:#ffffff;
-
 border:1px solid #e8edf2;
-
 padding:20px 25px;
-
 border-radius:20px;
-
 display:flex;
 justify-content:space-between;
 align-items:center;
-
 flex-wrap:wrap;
-
 gap:15px;
-
-box-shadow:
-0 4px 20px rgba(0,0,0,0.04);">
+box-shadow:0 4px 20px rgba(0,0,0,0.04);">
 
     <div>
 
@@ -30,7 +19,7 @@ box-shadow:
         font-size:16px;
         margin-bottom:5px;">
 
-            Smart Campus Room Booking System
+            Smart Room Booking System
 
         </h3>
 
@@ -48,7 +37,7 @@ box-shadow:
     color:#64748b;
     font-size:14px;">
 
-        © 2026 Smart Campus. All rights reserved.
+        © 2026 Smart Room Booking. All rights reserved.
 
     </div>
 
